@@ -2,6 +2,7 @@
 #show: card-source
 
 = 数据自主性 <independence>
+/// related reading: https://x.com/kepano/status/1675626836821409792
 
 你的数据应是你自己的。这包含如下几个含义，这将导出我们构建 @home 的几个基本@motivation-instead-of-abstraction[动机]，以及一些顶层技术决策。
 
@@ -22,7 +23,7 @@
 
 你拥有选择最好的自由。我们旨在打磨 @home 使之具有最大的可用性，但这种可用性最大化是在整个 @home 设计约束下的“全局”最大化。我们希望，这种全局最大化的可用性，不会牺牲你局部的最好选择——例如，如果你是一名程序员，那看起来 @syntax:lang_markdown.mli[Markdown] 是最适合你的；而如果你需要频繁写数学公式，你或许更喜欢 @syntax:lang_typst.mli[Typst] 的流畅编辑体验。
 
-同样，我们也不想掺和编辑器圣战——喜欢 Emacs 还是 Vim 还是更新潮的 Neovim，还是新宠 VSCode 和 Zed？你不需要为了记录笔记而适应一个全新的软件——这会@meet-ospero:short[增大笔记记录的摩擦力]——就像一个人一定不会用别人的舌头说话那样。你应该做的是把这份软件所对应的@local-to-global[工作流]集成到你最喜欢的编辑器中 (例如，使用 @lsp)，而不是在一个新的编辑器中重建你已经打磨得臻于完美的编辑体验。
+同样，我们也不想掺和编辑器圣战——喜欢 Emacs 还是 Vim 还是更新潮的 Neovim，还是新宠 VSCode 和 Zed？你不需要为了记录笔记而适应一个全新的软件——这会@meet-ospero:short[增大笔记记录的摩擦力]——就像一个人一定不会用别人的舌头说话那样。你应该做的是把这份软件所对应的@local-to-global[工作流]集成到你最喜欢的编辑器中 (例如，使用 @lsp，或者写一些你自己的编辑器插件)，而不是在一个新的编辑器中重建你已经打磨得臻于完美的编辑体验。
 
 == 多重深度的理解自由 <independence:understanding-in-every-level>
 
