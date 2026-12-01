@@ -26,12 +26,20 @@
   let entry = registry.at(id, default: (card: id, title: id, block: none))
   let body = reference-text(supplement, entry.title)
   if reader {
-    let attrs = (href: "#stack=" + entry.card, "data-card": entry.card)
-    if entry.block != none {
-      attrs.href += "&block=" + entry.block
-      attrs.insert("data-block", entry.block)
+    let href = if entry.card == "home" and entry.block == none {
+      "#"
+    } else if entry.block != none {
+      "#stack=" + entry.card + "&block=" + entry.block
+    } else {
+      "#stack=" + entry.card
     }
-    html.elem("a", attrs: attrs, body)
+    let link-attrs = (href: href, "data-card": entry.card)
+    let span-attrs = (class: "zk-link", "data-zk-target": entry.card)
+    if entry.block != none {
+      link-attrs.insert("data-block", entry.block)
+      span-attrs.insert("data-zk-block", entry.block)
+    }
+    html.elem("span", attrs: span-attrs, html.elem("a", attrs: link-attrs, body))
   } else { body }
 }
 
@@ -47,8 +55,30 @@
   let title = registry.at(id, default: (title: id)).title
   let summary = reference-text(supplement, title)
   if reader {
-    html.elem("details", attrs: (class: "tree", "data-embed": id),
-      html.elem("summary", summary))
+    let href = if id == "home" { "#" } else { "#stack=" + id }
+    html.elem(
+      "section",
+      attrs: (class: "block", "data-zk-node": id),
+      html.elem(
+        "details",
+        attrs: ("data-embed": id, "data-zk-include": id, "data-zk-level": "2"),
+        html.elem(
+          "summary",
+          html.elem(
+            "header",
+            html.elem("h2")[#summary #html.elem(
+              "span",
+              attrs: (class: "slug"),
+              html.elem(
+                "span",
+                attrs: (class: "zk-link", "data-zk-source": id, "data-zk-target": id),
+                html.elem("a", attrs: (href: href, "data-card": id), "[" + id + "]"),
+              ),
+            )],
+          ),
+        ),
+      ),
+    )
   } else { summary }
 }
 
